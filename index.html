@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasneem Rahman</title>
+<meta name="description" content="Tasneem Rahman: final-year CSE (AI) student at BUBT, Dhaka. ML research, LLM evaluation and Claude Code agent harnesses.">
+<style>
+  /* Colours from the VS Code theme "Monokai Pro Light (Filter Sun)" */
+  :root {
+    color-scheme: light;
+    --bg: #f8efe7; --text: #2c232e; --muted: #72696d; --line: #ded5d0;
+    --accent: #ce4770; --card: #fdf7f3; --nav: #eee5de;
+    --badge: #f2ddd0; --badge-text: #d4572b; --date: #6851a2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* top nav */
+  nav {
+    position: sticky; top: 0; z-index: 10; background: var(--nav);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; padding: 12px 16px; }
+  nav .brand { font-weight: 700; color: var(--text); margin-right: auto; }
+  nav a.item { color: var(--muted); font-size: 15px; }
+  nav a.item:hover { color: var(--accent); text-decoration: none; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 48px; padding: 36px 16px 60px; }
+
+  /* sidebar */
+  aside { position: sticky; top: 80px; align-self: start; }
+  .avatar {
+    width: 170px; height: 170px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--line); background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 54px; font-weight: 700; color: var(--muted);
+  }
+  aside h1 { font-size: 24px; margin: 16px 0 2px; }
+  aside .role { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  aside ul { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  aside li { margin: 6px 0; display: flex; gap: 8px; align-items: center; }
+  aside svg { width: 16px; height: 16px; fill: var(--muted); flex: none; }
+
+  /* main */
+  main section { padding-top: 8px; margin-bottom: 34px; scroll-margin-top: 70px; }
+  main h2 {
+    font-size: 22px; margin: 0 0 12px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { margin: 6px 0; }
+  .news b { display: inline-block; min-width: 84px; color: var(--date); }
+
+  .pubs { padding-left: 22px; margin: 0; }
+  .pubs li { margin: 0 0 16px; }
+  .pubs .title { font-weight: 600; }
+  .pubs .venue { font-style: italic; }
+  .links { font-size: 14px; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px;
+    border-radius: 999px; background: var(--badge); color: var(--badge-text); margin-left: 6px;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { font-size: 16px; margin: 0 0 6px; }
+  .card p { margin: 0 0 8px; font-size: 15px; }
+  .tags { font-size: 13px; color: var(--muted); }
+
+  .xp { margin: 0 0 14px; }
+  .xp .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .xp .when { color: var(--muted); font-size: 14px; }
+  .xp ul { margin: 4px 0 0; padding-left: 20px; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { padding: 18px 16px; }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+    aside { position: static; text-align: center; }
+    .avatar { margin: 0 auto; width: 130px; height: 130px; font-size: 42px; }
+    aside ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+    .news b { min-width: 0; margin-right: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Tasneem Rahman</a>
+    <a class="item" href="#news">News</a>
+    <a class="item" href="#publications">Publications</a>
+    <a class="item" href="#projects">Projects</a>
+    <a class="item" href="#experience">Experience</a>
+    <a class="item" href="#achievements">Achievements</a>
+    <a class="item" href="Tasneem_Rahman_CV.pdf" target="_blank" rel="noopener">CV</a>
+  </div>
+</nav>
+
+<div class="wrap layout">
+  <aside>
+    <!-- Put your photo in this folder as profile.jpg. Until then, the initials show. -->
+    <img class="avatar" src="profile.jpg" alt="Tasneem Rahman"
+         onerror="this.outerHTML='<div class=&quot;avatar&quot;>TR</div>'">
+    <h1>Tasneem Rahman</h1>
+    <p class="role">CSE (AI) undergraduate, BUBT<br>ML research · LLM evaluation · agentic engineering</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Dhaka, Bangladesh</li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:tasneemrahman08@gmail.com">Email</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><a href="https://github.com/Aurorabtw" target="_blank" rel="noopener">GitHub</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6z"/></svg><a href="https://www.linkedin.com/in/tasneem-rahman-048096435" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></svg><a href="Tasneem_Rahman_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I'm a final-year Computer Science and Engineering student (Artificial Intelligence major) at the
+        Bangladesh University of Business and Technology (BUBT), graduating in 2027.</p>
+      <p>I build ML models, LLM evaluations and Claude Code agent harnesses that find the failures a single
+        aggregate score hides, and then fix them with evidence. My research looks at detecting corrupted data in
+        astronomy under distribution shift. I'm lead author of an accepted IEEE iCOSTE 2026 paper.</p>
+      <p><b>I'm open to AI/ML, LLM and software engineering internships and junior roles</b> in Dhaka or remote.</p>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><b>Oct 2026:</b> I started as a Research Collaborator on an agentic LLM evaluation framework.</li>
+        <li><b>2026:</b> My first paper as lead author was <b>accepted at IEEE iCOSTE 2026</b>.</li>
+        <li><b>2026:</b> I submitted the follow-up paper on site-adaptive decision thresholds to ICCIT 2026.</li>
+        <li><b>2026:</b> I released <a href="https://github.com/Aurorabtw/llm-eval-kit" target="_blank" rel="noopener">llm-eval-kit</a> and
+          <a href="https://github.com/Aurorabtw/agent-harness-template" target="_blank" rel="noopener">agent-harness-template</a> on GitHub.</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li>
+          <span class="title">Exploring SVM and CNN Behavior Across Kepler Optical Light Curves and TART Radio Visibilities</span><br>
+          <b>T. Rahman</b>, M. A. Rayhan, M. S. A. Samin, N. K. Khan<br>
+          <span class="venue">12th IEEE International Conference on Sustainable Technologies and Engineering (iCOSTE)</span>, 2026
+          <span class="badge">Accepted</span><br>
+          <span class="links"><a href="https://github.com/Aurorabtw/astro-data-quality-ml" target="_blank" rel="noopener">code</a></span>
+        </li>
+        <li>
+          <span class="title">Site-Adaptive Decision Thresholds for Corruption Detection in Kepler Light Curves and TART Radio Visibilities</span><br>
+          <b>T. Rahman</b>, M. A. Rayhan, M. S. A. Samin, N. K. Khan<br>
+          <span class="venue">ICCIT</span>, 2026 <span class="badge">Under review</span>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <h3><a href="https://github.com/Aurorabtw/agent-harness-template" target="_blank" rel="noopener">Agent Harness Template</a></h3>
+          <p>A Claude Code harness with builder, reviewer and verifier subagents, guard hooks that block unsafe writes, commit gates and a human-approval flow.</p>
+          <div class="tags">Claude Code · multi-agent · hooks</div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/Aurorabtw/llm-eval-kit" target="_blank" rel="noopener">LLM Eval Kit</a></h3>
+          <p>A five-stage LLM eval kit with deterministic checks and a pluggable LLM-as-judge. It showed that Claude Haiku matched Sonnet at about 1/19 of the cost.</p>
+          <div class="tags">LLM evaluation · Python</div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/Aurorabtw/astro-data-quality-ml" target="_blank" rel="noopener">Astro Data Quality ML</a></h3>
+          <p>A demo from my IEEE paper: SVM vs. 1D CNN fault detection on Kepler light curves, with per-fault detection and false-alarm reporting.</p>
+          <div class="tags">PyTorch · scikit-learn · astronomy</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="xp">
+        <div class="head"><b>Research Collaborator, Agentic LLM Evaluation Framework</b><span class="when">Oct 2026 – Present · Remote</span></div>
+        <ul><li>I design LLM evaluations and agent harnesses for an unpublished research project (details confidential).</li></ul>
+      </div>
+      <div class="xp">
+        <div class="head"><b>Undergraduate Researcher, BUBT</b><span class="when">2026 – Present · Dhaka</span></div>
+        <ul>
+          <li>Lead author of IEEE iCOSTE 2026 (accepted) and ICCIT 2026 (under review).</li>
+          <li>I built a benchmark of corrupted astronomy data and tested several ML models under strict, fair conditions.</li>
+          <li>I cut false alarms at a problem site from 68% to 9% without retraining, using a per-site decision threshold.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <h2>Achievements &amp; Activities</h2>
+      <ul>
+        <li><b>2nd Place</b>, IEEE Robo Soccer Competition (team member)</li>
+        <li>Participant every year, BUBT Software Development Project (SDP) Showcase</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Tasneem Rahman · <a href="https://github.com/Aurorabtw" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+
+</body>
+</html>
